@@ -59,7 +59,7 @@ En entretien, la formulation honnête est donc :
 | Affichage | Backend `TkAgg` forcé | Échec sur serveur ou GitHub Actions | Backend non interactif et fichiers PNG |
 | Modèles | Fichier `.h5` isolé | Format ancien et architecture pas toujours incluse | Modèles complets `.keras`, exclus de Git |
 | Dépendances | Aucune version déclarée | Installation difficile à reproduire | `pyproject.toml` et bornes de versions |
-| Qualité | Aucun test ni intégration continue | Régressions silencieuses | Tests, Ruff, compilation et GitHub Actions |
+| Qualité | Aucun test automatisé | Régressions silencieuses | Tests, Ruff et compilation exécutables localement |
 | Dataset | Environ 692 Mo d'images Web | Dépôt lourd et droits incertains | Données exclues, squelette documenté et chargement externe |
 | Résultats | Accuracy train de 100 % mise en avant | Confusion entre mémorisation et généralisation | Pic validation de 84,3 % documenté avec réserve sur l'overfitting |
 
@@ -219,10 +219,26 @@ automatique n'était fournie.
 
 **Après :** `pyproject.toml` déclare Python et les bibliothèques. Cinq tests couvrent la
 configuration portable, les erreurs de paramètres, la conservation du ratio et la génération
-des rotations. GitHub Actions lance Ruff, la compilation et les tests.
+des rotations. Ruff, la compilation et les tests disposent de commandes locales vérifiées.
 
-**Pourquoi :** la CI ne prouve pas la performance du modèle, mais elle empêche des erreurs de
-syntaxe, d'import ou de logique élémentaire d'entrer silencieusement dans le dépôt.
+**Pourquoi :** ces contrôles ne prouvent pas la performance du modèle, mais ils détectent les
+erreurs de syntaxe, d'import ou de logique élémentaire avant un commit.
+
+### 4.13 Publication sans permission OAuth `workflow`
+
+**Situation :** un workflow GitHub Actions avait été préparé pour exécuter automatiquement les
+contrôles. GitHub exige toutefois que le token de GitHub CLI possède la permission OAuth
+supplémentaire `workflow` pour publier ce fichier.
+
+**Décision :** le propriétaire du compte a explicitement refusé d'élargir cette permission. Le
+workflow et son badge ont donc été retirés avant le premier push.
+
+**Pourquoi :** le principe du moindre privilège consiste à ne pas donner une permission plus
+large lorsqu'elle n'est pas indispensable. La qualité reste vérifiable avec les commandes
+locales `pytest`, `ruff` et `compileall`.
+
+**Conséquence :** GitHub n'exécute pas automatiquement les tests lors d'un push. Cela ne doit
+pas être présenté comme une CI active en entretien.
 
 ## 5. Inventaire des fichiers ajoutés
 
@@ -241,7 +257,6 @@ syntaxe, d'import ou de logique élémentaire d'entrer silencieusement dans le d
 | `scripts/predict.py` | Commande de prédiction |
 | `scripts/prepare_images.py` | Commande de préparation des images |
 | `tests/` | Tests unitaires légers |
-| `.github/workflows/quality.yml` | Contrôles automatiques GitHub |
 | `reports/figures/` | Figures historiques sélectionnées |
 | `reports/metrics/original_history.json` | Historique original conservé sans modification |
 

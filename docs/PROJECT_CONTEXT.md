@@ -44,7 +44,8 @@ graphiques et prédictions dans les mêmes scripts. La version actuelle apporte 
 - des sorties non interactives adaptées aux serveurs et à l'intégration continue ;
 - un checkpoint du meilleur modèle, un early stopping et une réduction du learning rate ;
 - une évaluation déterministe sans mélange du jeu de validation ;
-- des tests unitaires pour la configuration et la normalisation des images.
+- des tests unitaires pour la configuration et la normalisation des images ;
+- des contrôles locaux de lint et de compilation, sans permission OAuth `workflow`.
 
 Les documents pédagogiques originaux ne sont pas redistribués dans ce dépôt. Ils restent
 archivés dans le dossier de travail local.

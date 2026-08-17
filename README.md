@@ -1,6 +1,5 @@
 # DeepMessier Classifier
 
-[![Quality checks](https://github.com/Maouloud3-0/DeepMessier-Classifier/actions/workflows/quality.yml/badge.svg)](https://github.com/Maouloud3-0/DeepMessier-Classifier/actions/workflows/quality.yml)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![TensorFlow](https://img.shields.io/badge/TensorFlow-Keras-FF6F00?logo=tensorflow&logoColor=white)](https://www.tensorflow.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
@@ -70,6 +69,9 @@ Le projet académique original a été réalisé en binôme. La restructuration 
 été menée avec une assistance de développement par IA. Les résultats historiques et les
 améliorations logicielles sont volontairement distingués : le nouveau pipeline n'a pas encore
 fait l'objet d'un réentraînement comparatif complet.
+
+Les contrôles de qualité sont exécutables localement. Aucun workflow GitHub Actions n'est
+publié, afin de ne pas accorder à GitHub CLI la permission OAuth supplémentaire `workflow`.
 
 ## Installation
 
