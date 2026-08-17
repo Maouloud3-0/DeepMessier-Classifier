@@ -58,6 +58,19 @@ DeepMessier-Classifier/
 └── tests/                   # Tests unitaires légers
 ```
 
+## Documentation technique et transparence
+
+- [Rapport complet de modernisation](docs/MODERNIZATION_REPORT.md) : problèmes du prototype,
+  solutions retenues, raisons, limites et éléments vérifiés ;
+- [Architecture technique](docs/ARCHITECTURE.md) : flux des données et responsabilités ;
+- [Contexte du projet](docs/PROJECT_CONTEXT.md) : cadre académique, dataset et résultat
+  historique.
+
+Le projet académique original a été réalisé en binôme. La restructuration du dépôt a ensuite
+été menée avec une assistance de développement par IA. Les résultats historiques et les
+améliorations logicielles sont volontairement distingués : le nouveau pipeline n'a pas encore
+fait l'objet d'un réentraînement comparatif complet.
+
 ## Installation
 
 Python 3.10 ou 3.11 est recommandé.
