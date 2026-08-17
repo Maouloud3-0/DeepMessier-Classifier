@@ -1,0 +1,22 @@
+data:
+  train_dir: data/raw/train
+  validation_dir: data/raw/validation
+  image_size: [224, 224]
+  batch_size: 32
+  seed: 42
+
+model:
+  convolution_filters: [32, 64, 128]
+  dense_units: 128
+  dropout: 0.35
+  learning_rate: 0.001
+
+training:
+  epochs: 30
+  patience: 6
+  min_delta: 0.001
+
+output:
+  best_model: models/best_model.keras
+  last_model: models/last_model.keras
+  reports_dir: reports/generated

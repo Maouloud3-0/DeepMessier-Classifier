@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# IDE and operating system
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Local datasets: keep only the documented folder skeleton
+data/raw/*
+!data/raw/train/
+!data/raw/validation/
+data/raw/train/*
+data/raw/validation/*
+!data/raw/train/.gitkeep
+!data/raw/validation/.gitkeep
+
+# Generated ML artifacts
+models/*
+!models/.gitkeep
+reports/generated/
+*.h5
+*.keras
+*.weights.h5
+
+# Notebook and experiment noise
+.ipynb_checkpoints/
+logs/
